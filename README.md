@@ -1,34 +1,38 @@
-# Designing Critical Edge Case Scenarios for Pedestrian Road Safety
+# 02 · Testing pedestrian detection for automated emergency braking in bad weather
 
-A research case study on testing autonomous vehicle (AV) pedestrian-detection systems under critical edge conditions - snow, rain, and fog - where Automated Emergency Braking (AEB) systems are most likely to fail. Written for the Cooperative and Autonomous Systems case study at Deggendorf Institute of Technology.
+A research case study from the Cooperative and Autonomous Systems course at TH Deggendorf (WS 2024/25). The question was how well a standard object detector still finds pedestrians in snow, rain, fog and darkness, the situations where automated emergency braking (AEB) is most likely to fail and which the standard test protocols hardly cover.
+
+For me it was as much about learning how to plan a test and write it up properly as about the result itself.
 
 `Autonomous Vehicles` `AEB` `YOLO` `Object Detection` `IEEE Paper`
 
----
+## What is in this repo
 
-## What's in this repo
-
-- **`individual-paper.pdf`** - "Robust Testing in Automotive Safety: Designing Critical Edge Case Scenarios," the six-page IEEE-format paper I wrote independently (a course requirement: everyone first researches and writes solo before any group work). Focuses on snowy-condition edge cases.
-- **`group-paper.pdf`** - "Designing Critical Edge Case Scenarios for Pedestrian Road Safety," a broader joint paper with two teammates extending the same investigation to rain and fog, plus a millimeter-wave radar literature survey.
-- **`group-presentation.pptx`** - the slide deck for the group paper.
+* `individual-paper.pdf`: "Robust Testing in Automotive Safety: Designing Critical Edge Case Scenarios", the six page paper I wrote on my own. In this course everyone first researches and writes alone before the group work starts. My focus was snow.
+* `group-paper.pdf`: "Designing Critical Edge Case Scenarios for Pedestrian Road Safety", written with two teammates. It extends the same idea to rain and fog and adds a literature review on millimetre wave radar.
+* `group-presentation.pptx`: the slides for the group paper.
 
 ## The problem
 
-Pedestrian accidents account for roughly 20% of road fatalities in Europe. Euro NCAP's AEB test protocol defines standardized pedestrian-detection scenarios, but those standards are built from a limited, predefined set of test cases - they don't capture the long tail of rare, unpredictable "edge case" conditions (adverse weather, poor lighting, occlusion) that real-world driving actually includes. There's no universal way to validate an AV's pedestrian detection against that long tail.
+Around 20% of road deaths in Europe are pedestrians. The Euro NCAP test protocol for AEB defines a fixed set of pedestrian scenarios, but real traffic has many rare situations that are not in it: bad weather, poor light, people partly hidden behind objects. There is no standard way to test a system against all of these.
 
-## Approach
+## What I did
 
-Both papers center on the same experiment: running the YOLO (You Only Look Once) object detection algorithm against pedestrian imagery captured under degraded conditions, then measuring how detection confidence degrades as conditions worsen.
+* **Test scenarios:** based on the Euro NCAP 2016 AEB pedestrian protocol (crossing from the near side or far side, hidden crossing, different speeds), extended with bad weather versions.
+* **Measurement:** I ran YOLO on pedestrian footage and compared the detection confidence in normal and degraded conditions. For my individual paper I filmed people in snow in Deggendorf, wearing white, black and grey clothes, at 5 to 25 m distance, by day and by night. Distance was estimated in two different ways to cross check.
+* **Results:** the confidence dropped clearly with distance and in bad conditions, down to about 0.36 to 0.42 in the worst cases. White clothing was detected best by day, black best at night, and grey was the hardest overall. That supports the main point of the paper: the current test standards do not test these conditions enough.
+* **Group paper:** added rain and fog and a review of radar as a second sensor for low visibility.
 
-- **Testing scenarios** - derived from the Euro NCAP 2016 AEB pedestrian test protocol (nearside/farside crossings, obstructed crossings, varying target speeds), extended with adverse-weather variants.
-- **Detection measurement** - pedestrian-detection confidence scores from YOLO were compared across baseline vs. degraded-visibility conditions (e.g., snow), using two distance-estimation methods (bounding-box position estimation and Euclidean point distance) to cross-check results.
-- **Results** - detection confidence dropped sharply under low-light/adverse-weather conditions (down to 0.36–0.42 in the worst cases tested), which is the core evidence for the paper's argument that current AEB validation standards under-test these conditions.
-- **Literature survey** (group paper only) - reviews complementary approaches, including millimeter-wave radar imaging as a sensor-fusion option for low-visibility pedestrian detection.
+## What I learned
+
+* How to turn a broad safety question into a test that I could actually run with a phone camera and a pretrained model.
+* That detection results depend a lot on details like the colour of a jacket.
+* How to write and structure a paper in IEEE format and how to give and take peer reviews.
 
 ## Context
 
-The individual paper was solo-authored coursework. The group paper and presentation were produced with two teammates, credited as co-authors on the paper and title slide (their emails and student IDs also appear there, as required by the course's submission format). Course-provided grading/guideline documents and peer-review feedback aren't included here - only the two authored papers and the slide deck.
+The individual paper is my own work. The group paper and presentation were done with two teammates, who are named as co authors in the paper and on the title slide. Course guidelines and the peer reviews are not included.
 
-## License / Use
+## License / use
 
-Course project. Shared here for portfolio purposes. Both papers were developed as part of the curriculum and have not been published anywhere.
+Course project, shared here as part of my portfolio. The papers were written for the course and are not published anywhere.
